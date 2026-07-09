@@ -8,10 +8,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap');
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Inter',sans-serif; min-height:100vh; display:flex; justify-content:center; align-items:flex-start; padding:20px; background:linear-gradient(135deg,#f5f0ff 0%,#ede8ff 50%,#f0f5ff 100%); transition:background 0.5s; }
-.widget { width:340px; border-radius:24px; border:1px solid rgba(155,111,224,0.2); background:rgba(255,255,255,0.88); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); padding:18px; user-select:none; box-shadow:0 8px 40px rgba(124,92,191,0.15),0 2px 8px rgba(124,92,191,0.08); }
-
+.widget { width:340px; border-radius:24px; border:1px solid rgba(155,111,224,0.2); background:rgba(255,255,255,0.88); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); padding:18px; user-select:none; box-shadow:0 8px 40px rgba(124,92,191,0.15),0 2px 8px rgba(124,92,191,0.08); position:relative; }
+[dir="rtl"] .widget { text-align:right; }
 /* SPLASH */
-.bismillah-splash { position:fixed; inset:0; background:linear-gradient(135deg,#f5f0ff,#ede8ff); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:999; transition:opacity 0.8s,visibility 0.8s; }
+.bismillah-splash { position:fixed; inset:0; background:linear-gradient(135deg,#f5f0ff,#ede8ff); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:999; transition:opacity 0.8s,visibility 0.8s; padding:20px; text-align:center; }
 .bismillah-splash.hide { opacity:0; visibility:hidden; pointer-events:none; }
 .bismillah-logo { font-size:56px; margin-bottom:16px; animation:pulse 2s infinite; }
 .bismillah-arabic { font-family:'Amiri',serif; font-size:32px; color:#6B3FA0; text-align:center; line-height:1.7; margin-bottom:8px; animation:fadeInUp 0.8s ease; }
@@ -19,9 +19,12 @@ body { font-family:'Inter',sans-serif; min-height:100vh; display:flex; justify-c
 .enter-btn { margin-top:28px; padding:13px 36px; border-radius:50px; border:none; background:linear-gradient(135deg,#9B6FE0,#7C5CBF); color:#fff; font-size:14px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; box-shadow:0 4px 20px rgba(124,92,191,0.4); animation:fadeInUp 0.8s ease 0.4s both; transition:transform 0.15s,box-shadow 0.15s; }
 .enter-btn:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(124,92,191,0.5); }
 .enter-btn:active { transform:scale(0.97); }
-
+/* LANG SWITCH ON SPLASH */
+.splash-langs { display:flex; gap:6px; margin-top:22px; animation:fadeInUp 0.8s ease 0.5s both; }
+.splash-lang-btn { padding:6px 12px; border-radius:20px; border:1px solid rgba(155,111,224,0.3); background:rgba(255,255,255,0.5); font-size:12px; font-weight:600; color:#7C5CBF; cursor:pointer; font-family:'Inter',sans-serif; transition:background 0.15s; }
+.splash-lang-btn.active,.splash-lang-btn:hover { background:#9B6FE0; color:#fff; }
 /* TOP BAR */
-.top-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(155,111,224,0.15); }
+.top-bar { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(155,111,224,0.15); gap:6px; flex-wrap:wrap; }
 .top-bar-left { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
 .bg-lbl { font-size:10px; color:#9B7ED0; font-weight:500; }
 .swatches { display:flex; gap:3px; }
@@ -31,39 +34,35 @@ body { font-family:'Inter',sans-serif; min-height:100vh; display:flex; justify-c
 input[type=color] { width:18px; height:18px; border:none; border-radius:50%; padding:0; cursor:pointer; background:none; }
 .theme-toggle { display:flex; align-items:center; gap:5px; background:rgba(155,111,224,0.1); border-radius:20px; padding:4px 10px; cursor:pointer; border:none; font-family:'Inter',sans-serif; font-size:10px; color:#7C5CBF; font-weight:600; transition:background 0.2s; }
 .theme-toggle:hover { background:rgba(155,111,224,0.18); }
-
+.top-bar-right { display:flex; align-items:center; gap:5px; }
+.lang-switch { display:flex; gap:2px; background:rgba(155,111,224,0.08); border-radius:20px; padding:2px; }
+.lang-btn { padding:3px 7px; border-radius:16px; border:none; background:transparent; font-size:9px; font-weight:700; color:#9B7ED0; cursor:pointer; font-family:'Inter',sans-serif; letter-spacing:0.02em; }
+.lang-btn.active { background:#9B6FE0; color:#fff; }
 .save-indicator { font-size:9px; color:#3B9E6A; text-align:center; margin-bottom:8px; min-height:14px; transition:opacity 0.4s; opacity:0; font-weight:500; }
 .save-indicator.show { opacity:1; }
-
 /* HEADER */
 .header { text-align:center; margin-bottom:12px; }
 .header-title { font-size:13px; font-weight:700; color:#9B6FE0; letter-spacing:3px; text-transform:uppercase; }
 .active-name { font-size:15px; font-weight:700; color:#3D2B6B; margin-top:6px; line-height:1.3; }
 .active-meaning { font-size:11px; color:#9B7ED0; margin-top:3px; font-weight:500; }
 .active-desc { font-size:10px; color:#B09EC0; margin-top:6px; line-height:1.6; font-style:italic; padding:0 8px; }
-
 .canvas-wrap { display:flex; justify-content:center; margin:10px 0; cursor:pointer; }
-
 /* PROGRESS */
 .progress-wrap { margin-bottom:8px; }
 .progress-bg { height:5px; border-radius:10px; background:rgba(155,111,224,0.12); overflow:hidden; }
 .progress-fill { height:100%; border-radius:10px; background:linear-gradient(90deg,#9B6FE0,#D4A017); transition:width 0.3s ease; }
-
 .round-badge { text-align:center; font-size:9px; color:#C4A030; font-weight:700; margin-bottom:8px; letter-spacing:0.08em; text-transform:uppercase; }
-
 /* COUNTER */
 .counter-box { background:linear-gradient(135deg,rgba(155,111,224,0.08),rgba(124,92,191,0.04)); border:1px solid rgba(155,111,224,0.18); border-radius:16px; padding:12px; text-align:center; margin-bottom:10px; }
 .count-big { font-size:44px; font-weight:700; color:#7C5CBF; line-height:1; font-variant-numeric:tabular-nums; transition:color 0.2s; }
 .count-big.flash { color:#D4A017; }
 .count-big.bump { animation:bump 0.15s ease; }
 .count-small { font-size:9px; color:#B09EC0; margin-top:2px; font-weight:500; letter-spacing:0.05em; text-transform:uppercase; }
-
 /* STATS */
 .stats-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin-bottom:10px; }
 .stat-box { background:rgba(155,111,224,0.06); border:1px solid rgba(155,111,224,0.12); border-radius:12px; padding:8px 4px; text-align:center; }
 .stat-val { font-size:16px; font-weight:700; color:#7C5CBF; }
 .stat-lbl { font-size:8px; color:#B09EC0; margin-top:2px; font-weight:500; text-transform:uppercase; letter-spacing:0.04em; }
-
 /* BUTTONS */
 .btn-row { display:flex; gap:8px; margin-bottom:10px; }
 .btn-tap { flex:1; padding:13px; border-radius:14px; border:none; background:linear-gradient(135deg,#9B6FE0,#7C5CBF); color:#fff; font-size:14px; font-weight:700; cursor:pointer; font-family:'Inter',sans-serif; transition:transform 0.1s,box-shadow 0.1s; letter-spacing:1px; box-shadow:0 4px 15px rgba(124,92,191,0.35); position:relative; overflow:hidden; }
@@ -71,7 +70,10 @@ input[type=color] { width:18px; height:18px; border:none; border-radius:50%; pad
 .btn-tap:hover { box-shadow:0 6px 20px rgba(124,92,191,0.45); }
 .btn-reset { padding:13px 14px; border-radius:14px; border:1px solid rgba(155,111,224,0.2); background:rgba(155,111,224,0.06); color:#9B7ED0; font-size:12px; cursor:pointer; font-family:'Inter',sans-serif; transition:background 0.15s; }
 .btn-reset:hover { background:rgba(200,50,50,0.08); color:#E05050; border-color:rgba(200,50,50,0.2); }
-
+/* 99 NAMES BUTTON */
+.names99-btn-wrap { margin-bottom:10px; }
+.names99-btn { width:100%; padding:11px; border-radius:14px; border:1px dashed rgba(212,160,23,0.4); background:rgba(212,160,23,0.07); color:#B08010; font-size:12px; font-weight:700; cursor:pointer; font-family:'Inter',sans-serif; letter-spacing:0.5px; transition:background 0.15s; }
+.names99-btn:hover { background:rgba(212,160,23,0.14); }
 /* GLOBAL STATS */
 .global-stats { background:rgba(155,111,224,0.04); border:1px solid rgba(155,111,224,0.12); border-radius:14px; padding:10px 12px; margin-bottom:10px; }
 .gs-title { font-size:9px; color:#B09EC0; text-transform:uppercase; letter-spacing:0.08em; font-weight:700; margin-bottom:8px; }
@@ -82,7 +84,6 @@ input[type=color] { width:18px; height:18px; border:none; border-radius:50%; pad
 .gs-bar-wrap { width:55px; height:3px; background:rgba(155,111,224,0.12); border-radius:2px; margin-left:6px; }
 .gs-bar { height:3px; background:linear-gradient(90deg,#9B6FE0,#C0A0FF); border-radius:2px; transition:width 0.4s; }
 .gs-empty { font-size:10px; color:#C0B0D8; text-align:center; padding:6px 0; }
-
 /* LIB */
 .lib-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
 .lib-lbl { font-size:9px; color:#B09EC0; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; }
@@ -108,7 +109,6 @@ input[type=color] { width:18px; height:18px; border:none; border-radius:50%; pad
 .zitem-del { padding:2px 5px; border-radius:4px; border:none; background:transparent; cursor:pointer; font-size:12px; color:#C0B0D8; line-height:1; }
 .zitem-del:hover { background:rgba(200,50,50,0.12); color:#E05050; }
 .no-results { padding:16px; text-align:center; font-size:11px; color:#C0B0D8; }
-
 /* ADD */
 .add-section { border-top:1px solid rgba(155,111,224,0.12); padding-top:10px; }
 .add-lbl { font-size:9px; color:#B09EC0; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; margin-bottom:6px; }
@@ -124,16 +124,39 @@ input[type=color] { width:18px; height:18px; border:none; border-radius:50%; pad
 .reset-all-wrap { text-align:center; margin-top:10px; }
 .reset-all-btn { font-size:9px; color:#C0B0D8; background:transparent; border:none; cursor:pointer; text-decoration:underline; font-family:'Inter',sans-serif; }
 .reset-all-btn:hover { color:#E05050; }
-
 /* RIPPLE */
 .ripple { position:absolute; border-radius:50%; background:rgba(255,255,255,0.4); transform:scale(0); animation:ripple 0.5s ease-out forwards; pointer-events:none; }
-
+/* 99 NAMES OVERLAY */
+.n99-overlay { position:fixed; inset:0; background:rgba(20,8,50,0.55); backdrop-filter:blur(4px); z-index:900; display:flex; align-items:center; justify-content:center; padding:16px; opacity:0; visibility:hidden; transition:opacity 0.25s,visibility 0.25s; }
+.n99-overlay.show { opacity:1; visibility:visible; }
+.n99-panel { width:100%; max-width:360px; max-height:88vh; background:rgba(255,255,255,0.97); border-radius:22px; border:1px solid rgba(155,111,224,0.25); box-shadow:0 20px 60px rgba(60,30,110,0.35); display:flex; flex-direction:column; overflow:hidden; }
+.n99-header { padding:16px 16px 10px; border-bottom:1px solid rgba(155,111,224,0.15); }
+.n99-title-row { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.n99-title { font-size:14px; font-weight:700; color:#6B3FA0; letter-spacing:0.5px; }
+.n99-close { width:26px; height:26px; border-radius:50%; border:none; background:rgba(155,111,224,0.12); color:#7C5CBF; font-size:13px; cursor:pointer; line-height:1; }
+.n99-close:hover { background:rgba(200,50,50,0.12); color:#E05050; }
+.n99-search { width:100%; padding:8px 12px; border-radius:10px; border:1px solid rgba(155,111,224,0.2); background:rgba(155,111,224,0.05); color:#3D2B6B; font-size:12px; font-family:'Inter',sans-serif; outline:none; }
+.n99-search::placeholder { color:#C0B0D8; }
+.n99-list { overflow-y:auto; padding:8px 12px 16px; flex:1; }
+.n99-list::-webkit-scrollbar { width:4px; }
+.n99-list::-webkit-scrollbar-thumb { background:#9B6FE055; border-radius:3px; }
+.n99-item { padding:10px 8px; border-bottom:1px solid rgba(155,111,224,0.08); display:flex; align-items:flex-start; gap:10px; }
+.n99-item:last-child { border-bottom:none; }
+.n99-num { font-size:10px; color:#D4A017; font-weight:700; min-width:20px; padding-top:3px; }
+.n99-body { flex:1; min-width:0; }
+.n99-ar { font-family:'Amiri',serif; font-size:20px; color:#6B3FA0; line-height:1.3; margin-bottom:2px; }
+.n99-tr { font-size:12px; font-weight:700; color:#7C5CBF; }
+.n99-tr-sub { font-size:10px; color:#B09EC0; margin-left:4px; font-weight:400; }
+.n99-meaning { font-size:11px; color:#5A4A80; margin-top:3px; line-height:1.4; }
+[dir="rtl"] .n99-item { flex-direction:row-reverse; text-align:right; }
+[dir="rtl"] .n99-ar { font-size:22px; }
 /* DARK */
 body.dark { background:linear-gradient(135deg,#0f0020,#0a001a,#000815); }
 body.dark .widget { background:rgba(20,8,50,0.92); border-color:rgba(155,111,224,0.25); box-shadow:0 8px 40px rgba(0,0,0,0.5); }
 body.dark .bismillah-splash { background:linear-gradient(135deg,#0f0020,#0a001a); }
 body.dark .bismillah-arabic { color:#C0A0FF; }
 body.dark .bismillah-uz { color:#9B6FE0; }
+body.dark .splash-lang-btn { background:rgba(155,111,224,0.12); color:#C0A0FF; border-color:rgba(155,111,224,0.3); }
 body.dark .header-title { color:#C0A0FF; }
 body.dark .active-name { color:#E8D8FF; }
 body.dark .active-meaning { color:#7060AA; }
@@ -156,11 +179,24 @@ body.dark .btn-reset { background:rgba(30,10,60,0.5); color:#8070AA; border-colo
 body.dark .bg-lbl { color:#7060AA; }
 body.dark .top-bar { border-color:rgba(155,111,224,0.15); }
 body.dark .theme-toggle { background:rgba(155,111,224,0.15); color:#C0A0FF; }
+body.dark .lang-switch { background:rgba(155,111,224,0.12); }
+body.dark .lang-btn { color:#8070AA; }
+body.dark .lang-btn.active { background:#9B6FE0; color:#fff; }
 body.dark .zikir-list { border-color:rgba(155,111,224,0.15); }
 body.dark .add-section { border-color:rgba(155,111,224,0.15); }
 body.dark .lib-btn { color:#9070CC; }
 body.dark .round-badge { color:#D4A017; }
-
+body.dark .names99-btn { background:rgba(212,160,23,0.1); border-color:rgba(212,160,23,0.35); color:#E0B830; }
+body.dark .n99-panel { background:rgba(20,8,50,0.97); border-color:rgba(155,111,224,0.25); }
+body.dark .n99-header { border-color:rgba(155,111,224,0.15); }
+body.dark .n99-title { color:#C0A0FF; }
+body.dark .n99-close { background:rgba(155,111,224,0.15); color:#C0A0FF; }
+body.dark .n99-search { background:rgba(30,10,60,0.6); color:#E8D8FF; border-color:rgba(155,111,224,0.25); }
+body.dark .n99-item { border-color:rgba(155,111,224,0.12); }
+body.dark .n99-ar { color:#D0B0FF; }
+body.dark .n99-tr { color:#B090E0; }
+body.dark .n99-tr-sub { color:#7060AA; }
+body.dark .n99-meaning { color:#9080BB; }
 @keyframes fadeInUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
 @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
 @keyframes bump { 0%{transform:scale(1)} 50%{transform:scale(1.1)} 100%{transform:scale(1)} }
@@ -170,74 +206,107 @@ body.dark .round-badge { color:#D4A017; }
 <body>
 
 <div class="bismillah-splash" id="bismillahSplash">
-  <div class="bismillah-logo">📿</div>
-  <div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-  <div class="bismillah-uz">Bismillahir Rohmanir Rohiym</div>
-  <button class="enter-btn" id="enterBtn">Boshlash ›</button>
+<div class="bismillah-logo">📿</div>
+<div class="bismillah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+<div class="bismillah-uz" id="splashSub">Bismillahir Rohmanir Rohiym</div>
+<button class="enter-btn" id="enterBtn">Boshlash ›</button>
+<div class="splash-langs" id="splashLangs"></div>
 </div>
 
 <div class="widget" id="widget">
-  <div class="top-bar">
-    <div class="top-bar-left">
-      <span class="bg-lbl">Fon:</span>
-      <div class="swatches" id="swatches"></div>
-      <input type="color" id="customColor" value="#f5f0ff">
-    </div>
-    <button class="theme-toggle" id="themeToggle">🌙 Tungi</button>
-  </div>
-  <div class="save-indicator" id="saveIndicator">✓ Saqlandi</div>
-  <div class="header">
-    <div class="header-title">☪ TASBEH</div>
-    <div class="active-name" id="activeName">SubhanAllah</div>
-    <div class="active-meaning" id="activeMeaning">Alloh pokdir</div>
-    <div class="active-desc" id="activeDesc"></div>
-  </div>
-  <div class="canvas-wrap" id="canvasWrap">
-    <canvas id="tasbehCanvas" width="240" height="240"></canvas>
-  </div>
-  <div class="progress-wrap">
-    <div class="progress-bg"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-  </div>
-  <div class="round-badge" id="roundBadge">✦ 1-tur · 33 ta munchoq ✦</div>
-  <div class="counter-box">
-    <div class="count-big" id="countNum">0</div>
-    <div class="count-small">Hozirgi zikir</div>
-  </div>
-  <div class="stats-row">
-    <div class="stat-box"><div class="stat-val" id="totalAll">0</div><div class="stat-lbl">Jami</div></div>
-    <div class="stat-box"><div class="stat-val" id="totalRounds">0</div><div class="stat-lbl">Turlar</div></div>
-    <div class="stat-box"><div class="stat-val" id="total99" style="color:#D4A017">0/99</div><div class="stat-lbl">99 gacha</div></div>
-  </div>
-  <div class="btn-row">
-    <button class="btn-tap" id="btnTap">+ BOSING</button>
-    <button class="btn-reset" id="btnReset">↺ Tozalash</button>
-  </div>
-  <div class="global-stats">
-    <div class="gs-title">Jami statistika (barcha vaqt)</div>
-    <div id="globalStatsList"></div>
-  </div>
-  <div class="lib-header">
-    <span class="lib-lbl">Zikirlar (<span id="libCount">9</span>)</span>
-    <div class="lib-tools">
-      <button class="lib-btn" id="sortBtn">A-Z</button>
-      <button class="lib-btn" id="sortCntBtn">Ko'p</button>
-    </div>
-  </div>
-  <input class="search-box" id="searchBox" placeholder="🔍 Qidirish...">
-  <div class="zikir-list" id="zikirListEl"></div>
-  <div class="add-section">
-    <div class="add-lbl">Yangi zikir qo'shish</div>
-    <input class="add-input" id="newName" placeholder="Zikir nomi *" maxlength="500">
-    <input class="add-input" id="newMeaning" placeholder="Qisqa ma'nosi" maxlength="500">
-    <textarea class="add-textarea" id="newDesc" placeholder="Batafsil izoh (Ctrl+Enter = saqlash)" maxlength="1000"></textarea>
-    <div class="add-footer">
-      <div class="err-msg" id="errMsg"></div>
-      <button class="add-btn" id="addBtn">+ Qo'shish</button>
-    </div>
-  </div>
-  <div class="reset-all-wrap">
-    <button class="reset-all-btn" id="resetAllBtn">Barcha statistikani tozalash</button>
-  </div>
+<div class="top-bar">
+<div class="top-bar-left">
+<span class="bg-lbl" id="bgLbl">Fon:</span>
+<div class="swatches" id="swatches"></div>
+<input type="color" id="customColor" value="#f5f0ff">
+</div>
+<div class="top-bar-right">
+<div class="lang-switch" id="langSwitch"></div>
+<button class="theme-toggle" id="themeToggle">🌙 Tungi</button>
+</div>
+</div>
+
+<div class="save-indicator" id="saveIndicator">✓ Saqlandi</div>
+
+<div class="header">
+<div class="header-title" id="headerTitle">☪ TASBEH</div>
+<div class="active-name" id="activeName">SubhanAllah</div>
+<div class="active-meaning" id="activeMeaning">Alloh pokdir</div>
+<div class="active-desc" id="activeDesc"></div>
+</div>
+
+<div class="canvas-wrap" id="canvasWrap">
+<canvas id="tasbehCanvas" width="240" height="240"></canvas>
+</div>
+
+<div class="progress-wrap">
+<div class="progress-bg"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+<div class="round-badge" id="roundBadge">✦ 1-tur · 33 ta munchoq ✦</div>
+
+<div class="counter-box">
+<div class="count-big" id="countNum">0</div>
+<div class="count-small" id="countSmallLbl">Hozirgi zikir</div>
+</div>
+
+<div class="stats-row">
+<div class="stat-box"><div class="stat-val" id="totalAll">0</div><div class="stat-lbl" id="lblTotal">Jami</div></div>
+<div class="stat-box"><div class="stat-val" id="totalRounds">0</div><div class="stat-lbl" id="lblRounds">Turlar</div></div>
+<div class="stat-box"><div class="stat-val" id="total99" style="color:#D4A017">0/99</div><div class="stat-lbl" id="lbl99">99 gacha</div></div>
+</div>
+
+<div class="btn-row">
+<button class="btn-tap" id="btnTap">+ BOSING</button>
+<button class="btn-reset" id="btnReset">↺ Tozalash</button>
+</div>
+
+<div class="names99-btn-wrap">
+<button class="names99-btn" id="open99Btn">✨ Allohning 99 go'zal ismi</button>
+</div>
+
+<div class="global-stats">
+<div class="gs-title" id="gsTitle">Jami statistika (barcha vaqt)</div>
+<div id="globalStatsList"></div>
+</div>
+
+<div class="lib-header">
+<span class="lib-lbl"><span id="libLbl">Zikirlar</span> (<span id="libCount">9</span>)</span>
+<div class="lib-tools">
+<button class="lib-btn" id="sortBtn">A-Z</button>
+<button class="lib-btn" id="sortCntBtn">Ko'p</button>
+</div>
+</div>
+<input class="search-box" id="searchBox" placeholder="🔍 Qidirish...">
+<div class="zikir-list" id="zikirListEl"></div>
+
+<div class="add-section">
+<div class="add-lbl" id="addLbl">Yangi zikir qo'shish</div>
+<input class="add-input" id="newName" placeholder="Zikir nomi *" maxlength="500">
+<input class="add-input" id="newMeaning" placeholder="Qisqa ma'nosi" maxlength="500">
+<textarea class="add-textarea" id="newDesc" placeholder="Batafsil izoh (Ctrl+Enter = saqlash)" maxlength="1000"></textarea>
+<div class="add-footer">
+<div class="err-msg" id="errMsg"></div>
+<button class="add-btn" id="addBtn">+ Qo'shish</button>
+</div>
+</div>
+
+<div class="reset-all-wrap">
+<button class="reset-all-btn" id="resetAllBtn">Barcha statistikani tozalash</button>
+</div>
+</div>
+
+<!-- 99 NAMES OVERLAY -->
+<div class="n99-overlay" id="n99Overlay">
+<div class="n99-panel">
+<div class="n99-header">
+<div class="n99-title-row">
+<div class="n99-title" id="n99Title">Allohning 99 go'zal ismi</div>
+<button class="n99-close" id="n99Close">✕</button>
+</div>
+<input class="n99-search" id="n99Search" placeholder="🔍 Qidirish...">
+</div>
+<div class="n99-list" id="n99List"></div>
+</div>
 </div>
 
 <script>
@@ -245,223 +314,472 @@ const BEADS=33;
 const canvas=document.getElementById('tasbehCanvas');
 const ctx=canvas.getContext('2d');
 const CX=120,CY=120,R=96;
-const LS_KEY='tasbeh_v4';
+const LS_KEY='tasbeh_v5';
+const LS_KEY_OLD='tasbeh_v4';
 let isDark=false;
+let currentLang='uz';
 
-// Splash
+/* ============ I18N ============ */
+const UI={
+uz:{splashSub:"Bismillahir Rohmanir Rohiym",enterBtn:"Boshlash ›",bgLbl:"Fon:",themeNight:"🌙 Tungi",themeDay:"☀️ Kunduz",saved:"✓ Saqlandi",headerTitle:"☪ TASBEH",countSmall:"Hozirgi zikir",lblTotal:"Jami",lblRounds:"Turlar",lbl99:"99 gacha",btnTap:"+ BOSING",btnReset:"↺ Tozalash",names99Btn:"✨ Allohning 99 go'zal ismi",gsTitle:"Jami statistika (barcha vaqt)",gsEmpty:"Hali zikr aytilmagan",libLbl:"Zikirlar",sortAz:"A-Z",sortOrder:"Tartib",sortCnt:"Ko'p",searchPh:"🔍 Qidirish...",noResults:"Topilmadi",addLbl:"Yangi zikir qo'shish",namePh:"Zikir nomi *",meaningPh:"Qisqa ma'nosi",descPh:"Batafsil izoh (Ctrl+Enter = saqlash)",addBtn:"+ Qo'shish",errEmpty:"Zikir nomini kiriting.",errDup:"Bu zikir allaqachon bor.",resetAll:"Barcha statistikani tozalash",confirmReset:"Barcha statistikani tozalashni xohlaysizmi?",roundBadge:(n)=>`✦ ${n}-tur · 33 ta munchoq ✦`,n99Title:"Allohning 99 go'zal ismi",n99SearchPh:"🔍 Ism yoki ma'no bo'yicha qidirish..."},
+ru:{splashSub:"Бисмилляхир Рахманир Рахим",enterBtn:"Начать ›",bgLbl:"Фон:",themeNight:"🌙 Ночь",themeDay:"☀️ День",saved:"✓ Сохранено",headerTitle:"☪ ТАСБИХ",countSmall:"Текущий зикр",lblTotal:"Всего",lblRounds:"Круги",lbl99:"до 99",btnTap:"+ НАЖМИТЕ",btnReset:"↺ Сброс",names99Btn:"✨ 99 прекрасных имён Аллаха",gsTitle:"Общая статистика (за всё время)",gsEmpty:"Зикр ещё не произносился",libLbl:"Зикры",sortAz:"А-Я",sortOrder:"Порядок",sortCnt:"Топ",searchPh:"🔍 Поиск...",noResults:"Не найдено",addLbl:"Добавить новый зикр",namePh:"Название зикра *",meaningPh:"Краткое значение",descPh:"Подробное описание (Ctrl+Enter = сохранить)",addBtn:"+ Добавить",errEmpty:"Введите название зикра.",errDup:"Такой зикр уже есть.",resetAll:"Очистить всю статистику",confirmReset:"Очистить всю статистику?",roundBadge:(n)=>`✦ ${n}-й круг · 33 бусины ✦`,n99Title:"99 прекрасных имён Аллаха",n99SearchPh:"🔍 Поиск по имени или значению..."},
+en:{splashSub:"Bismillahir Rahmanir Rahim",enterBtn:"Begin ›",bgLbl:"Theme:",themeNight:"🌙 Night",themeDay:"☀️ Day",saved:"✓ Saved",headerTitle:"☪ TASBIH",countSmall:"Current dhikr",lblTotal:"Total",lblRounds:"Rounds",lbl99:"to 99",btnTap:"+ TAP",btnReset:"↺ Reset",names99Btn:"✨ 99 Beautiful Names of Allah",gsTitle:"Overall statistics (all time)",gsEmpty:"No dhikr recited yet",libLbl:"Adhkar",sortAz:"A-Z",sortOrder:"Order",sortCnt:"Top",searchPh:"🔍 Search...",noResults:"Not found",addLbl:"Add new dhikr",namePh:"Dhikr name *",meaningPh:"Short meaning",descPh:"Detailed note (Ctrl+Enter = save)",addBtn:"+ Add",errEmpty:"Please enter a dhikr name.",errDup:"This dhikr already exists.",resetAll:"Clear all statistics",confirmReset:"Clear all statistics?",roundBadge:(n)=>`✦ Round ${n} · 33 beads ✦`,n99Title:"99 Beautiful Names of Allah",n99SearchPh:"🔍 Search by name or meaning..."},
+ar:{splashSub:"بسم الله الرحمن الرحيم",enterBtn:"ابدأ ›",bgLbl:"الخلفية:",themeNight:"🌙 ليلي",themeDay:"☀️ نهاري",saved:"✓ تم الحفظ",headerTitle:"☪ التسبيح",countSmall:"الذكر الحالي",lblTotal:"الإجمالي",lblRounds:"الدورات",lbl99:"حتى ٩٩",btnTap:"+ اضغط",btnReset:"↺ إعادة تعيين",names99Btn:"✨ أسماء الله الحسنى",gsTitle:"الإحصائيات الكلية (كل الوقت)",gsEmpty:"لم يُذكر أي ذكر بعد",libLbl:"الأذكار",sortAz:"أ-ي",sortOrder:"ترتيب",sortCnt:"الأكثر",searchPh:"🔍 بحث...",noResults:"لا توجد نتائج",addLbl:"إضافة ذكر جديد",namePh:"اسم الذكر *",meaningPh:"المعنى المختصر",descPh:"شرح تفصيلي (Ctrl+Enter = حفظ)",addBtn:"+ إضافة",errEmpty:"يرجى إدخال اسم الذكر.",errDup:"هذا الذكر موجود بالفعل.",resetAll:"مسح كل الإحصائيات",confirmReset:"هل تريد مسح كل الإحصائيات؟",roundBadge:(n)=>`✦ الدورة ${n} · ٣٣ حبة ✦`,n99Title:"أسماء الله الحسنى",n99SearchPh:"🔍 ابحث بالاسم أو المعنى..."}
+};
+const LANG_LABELS={uz:'UZ',ar:'ع',ru:'RU',en:'EN'};
+
+function t(key){const v=UI[currentLang][key];return typeof v==='function'?v:v;}
+
+/* ============ ZIKIR DATA (default) ============ */
+let zikirList=[
+{name:'SubhanAllah',meaning:{uz:'Alloh pokdir',ru:'Аллах пречист',en:'Glory be to Allah',ar:'الله منزّه عن كل نقص'},desc:{uz:"Namozdan keyin 33 marta aytiladi. Alloh hamma kamchilik va nuqsonlardan pokdir.",ru:"Произносится 33 раза после намаза. Аллах пречист от всех недостатков.",en:"Recited 33 times after prayer. Allah is free from all imperfections.",ar:"يُقال ٣٣ مرة بعد الصلاة. الله منزّه عن كل نقص وعيب."},cnt:0,totalCnt:0},
+{name:'Alhamdulillah',meaning:{uz:"Allohga hamd bo'lsin",ru:'Хвала Аллаху',en:'All praise is due to Allah',ar:'الحمد لله'},desc:{uz:"Namozdan keyin 33 marta aytiladi. Allohga shukrona bildirishning eng go'zal usuli.",ru:"Произносится 33 раза после намаза. Лучший способ выразить благодарность Аллаху.",en:"Recited 33 times after prayer. The most beautiful way to thank Allah.",ar:"يُقال ٣٣ مرة بعد الصلاة. أجمل طريقة لشكر الله."},cnt:0,totalCnt:0},
+{name:'Allahu Akbar',meaning:{uz:'Alloh buyukdir',ru:'Аллах Велик',en:'Allah is the Greatest',ar:'الله أكبر'},desc:{uz:"Namozdan keyin 33 marta aytiladi. Allohning buyukligi va azamatini tan olish.",ru:"Произносится 33 раза после намаза. Признание величия и могущества Аллаха.",en:"Recited 33 times after prayer. Acknowledging Allah's greatness and majesty.",ar:"يُقال ٣٣ مرة بعد الصلاة. اعتراف بعظمة الله وجلاله."},cnt:0,totalCnt:0},
+{name:'La ilaha illallah',meaning:{uz:"Allohdan o'zga iloh yo'q",ru:'Нет божества, кроме Аллаха',en:'There is no god but Allah',ar:'لا إله إلا الله'},desc:{uz:"Kalima tayyiba. Islomning asosiy e'tiqodini ifodalovchi eng muqaddas zikr.",ru:"Калима тайиба. Самое священное поминание, выражающее основу веры ислама.",en:"The pure testimony. The most sacred remembrance expressing Islam's core belief.",ar:"الكلمة الطيبة. أقدس ذكر يعبّر عن أساس عقيدة الإسلام."},cnt:0,totalCnt:0},
+{name:'Astaghfirullah',meaning:{uz:"Allohdan mag'firat so'rayman",ru:'Прошу прощения у Аллаха',en:'I seek forgiveness from Allah',ar:'أستغفر الله'},desc:{uz:"Gunohlar uchun kechirim so'rash. Kuniga 100 marta aytish tavsiya etiladi.",ru:"Просьба о прощении грехов. Рекомендуется произносить 100 раз в день.",en:"Seeking forgiveness for sins. Recommended to recite 100 times a day.",ar:"طلب المغفرة عن الذنوب. يُستحب قوله ١٠٠ مرة في اليوم."},cnt:0,totalCnt:0},
+{name:'Allahuma salli ala Muhammad',meaning:{uz:"Payg'ambarga salavot",ru:'Благословение Пророку',en:'Blessings upon the Prophet',ar:'اللهم صل على محمد'},desc:{uz:"Payg'ambar s.a.v. ga salavot. Har bir salavot uchun 10 marta rahmat yog'iladi.",ru:"Салават Пророку (мир ему). За каждый салават нисходит 10 милостей.",en:"Sending blessings upon the Prophet ﷺ. Each blessing brings 10 mercies.",ar:"الصلاة على النبي ﷺ. بكل صلاة تنزل عشر رحمات."},cnt:0,totalCnt:0},
+{name:'La hawla wala quwwata illa billah',meaning:{uz:"Kuch faqat Allohdadir",ru:'Нет силы и мощи, кроме как от Аллаха',en:'There is no power except with Allah',ar:'لا حول ولا قوة إلا بالله'},desc:{uz:"Jannat xazinalaridan biri. Qiyinchilikda va og'ir paytlarda aytiladi.",ru:"Одно из сокровищ рая. Произносится в трудностях и тяжёлых моментах.",en:"One of the treasures of Paradise. Recited in times of hardship.",ar:"أحد كنوز الجنة. يُقال عند الصعوبات واللحظات العصيبة."},cnt:0,totalCnt:0},
+{name:"Laa ilaaha illallaahu Malikul Haqqul Mubiin",meaning:{uz:"Haq va ravshan Podshoh Allohdan o'zga iloh yo'q",ru:'Нет божества, кроме Аллаха, явного Истинного Владыки',en:'There is no god but Allah, the Manifest True King',ar:'لا إله إلا الله الملك الحق المبين'},desc:{uz:"Faqrlikdan omonda va qabr zulmatidan xotirjamlikda bo'ladi. Bu kalima bilan boylikni jalb qilib, jannat eshigini taqqillatgan bo'ladi.",ru:"Защищает от бедности и даёт покой во тьме могилы. Этой калимой привлекается богатство и открываются врата рая.",en:"Protects from poverty and brings peace in the darkness of the grave. This phrase attracts sustenance and opens the gates of Paradise.",ar:"يحمي من الفقر ويمنح الطمأنينة في ظلمة القبر. بهذه الكلمة يُجتذب الرزق وتُفتح أبواب الجنة."},cnt:0,totalCnt:0},
+{name:'Ya Maalikul Mulk',meaning:{uz:"Ey mulklar egasi",ru:'О Владыка всего сущего',en:'O Owner of all Dominion',ar:'يا مالك الملك'},desc:{uz:"Allohning Al-Malik ismi bilan murojaat. Mulk va rizqni faqat Alloh beradi va tortib oladi. Qiyin ishlarda va rizq uchun ko'p aytiladi.",ru:"Обращение через имя Аллаха Аль-Малик. Только Аллах даёт и отнимает владения и удел. Часто произносится в трудных делах и ради удела.",en:"Calling upon Allah's name Al-Malik. Only Allah grants and withdraws dominion and provision. Often recited in difficult matters and for sustenance.",ar:"دعاء باسم الله الملك. الله وحده يعطي المُلك والرزق وينزعهما. يُكثر قوله في الأمور الصعبة وطلبًا للرزق."},cnt:0,totalCnt:0},
+];
+
+/* ============ 99 NAMES OF ALLAH ============ */
+// [num, arabic, latin transliteration, cyrillic transliteration, meaning-uz, meaning-ru, meaning-en, meaning-ar]
+const NAMES99_RAW=[
+[1,'الرحمن','Ar-Rahman','Ар-Рахман',"Cheksiz Rahmli","Милостивый ко всем","The Most Gracious","ذو الرحمة الواسعة لجميع الخلق"],
+[2,'الرحيم','Ar-Raheem','Ар-Рахим',"Mo'minlarga mehribon","Милосердный к верующим","The Most Merciful","ذو الرحمة الخاصة بالمؤمنين"],
+[3,'الملك','Al-Malik','Аль-Малик',"Podshoh, Hukmdor","Царь, Владыка","The King","صاحب الملك والسلطان المطلق"],
+[4,'القدوس','Al-Quddus','Аль-Куддус',"Muqaddas, Pok","Пресвятой","The Most Holy","المنزّه عن كل نقص وعيب"],
+[5,'السلام','As-Salam','Ас-Салям',"Tinchlik manbai","Источник мира","Source of Peace","مصدر السلامة والأمان"],
+[6,'المؤمن','Al-Mu\'min','Аль-Мумин',"Xotirjamlik beruvchi","Дарующий безопасность","Guardian of Faith","مانح الأمن والطمأنينة"],
+[7,'المهيمن','Al-Muhaymin','Аль-Мухаймин',"Nazorat qiluvchi","Хранитель, Надзирающий","The Protector","الرقيب الحافظ على كل شيء"],
+[8,'العزيز','Al-Aziz','Аль-Азиз',"Qudratli, Yengilmas","Всемогущий","The Almighty","الغالب الذي لا يُغلب"],
+[9,'الجبار','Al-Jabbar','Аль-Джаббар',"Majburlovchi, Buyuk","Могущественный","The Compeller","القاهر الذي يُصلح أحوال خلقه"],
+[10,'المتكبر','Al-Mutakabbir','Аль-Мутакаббир',"Ulug'lik sohibi","Превознесённый","The Majestic","المتعالي عن صفات الخلق"],
+[11,'الخالق','Al-Khaliq','Аль-Халик',"Yaratuvchi","Творец","The Creator","مُوجد الأشياء من العدم"],
+[12,'البارئ','Al-Bari\'','Аль-Бари',"Yo'qdan bor qiluvchi","Создатель","The Evolver","المُنشئ للخلق بلا مثال سابق"],
+[13,'المصور','Al-Musawwir','Аль-Мусаввир',"Shakl beruvchi","Дающий форму","The Fashioner","مُعطي الصور والأشكال المختلفة"],
+[14,'الغفار','Al-Ghaffar','Аль-Гаффар',"Ko'p mag'firat qiluvchi","Всепрощающий","The Ever-Forgiving","كثير المغفرة للذنوب"],
+[15,'القهار','Al-Qahhar','Аль-Каххар',"Bo'ysundiruvchi","Покоряющий","The All Subduer","الغالب لكل شيء بقوته"],
+[16,'الوهاب','Al-Wahhab','Аль-Ваххаб',"Ko'p in'om beruvchi","Дарующий","The Bestower","كثير العطاء بلا مقابل"],
+[17,'الرزاق','Ar-Razzaq','Ар-Раззак',"Rizq beruvchi","Дарующий пропитание","The Ever-Providing","مُقدّر الأرزاق ومُوصلها"],
+[18,'الفتاح','Al-Fattah','Аль-Фаттах',"G'olib qiluvchi, Ochuvchi","Открывающий, Дарующий победу","The Opener","الحاكم الفاصل بين عباده"],
+[19,'العليم','Al-Alim','Аль-Алим',"Hamma narsani biluvchi","Всезнающий","The All-Knowing","المحيط علمه بكل شيء"],
+[20,'القابض','Al-Qabid','Аль-Кабид',"Toraytiruvchi","Сжимающий","The Restrainer","المُضيّق الرزق بحكمته"],
+[21,'الباسط','Al-Basit','Аль-Басит',"Kengaytiruvchi","Расширяющий","The Expander","المُوسّع الرزق برحمته"],
+[22,'الخافض','Al-Khafid','Аль-Хафид',"Pastga tushiruvchi","Унижающий","The Abaser","خافض من يشاء بعدله"],
+[23,'الرافع','Ar-Rafi\'','Ар-Рафи',"Yuksaltiruvchi","Возвышающий","The Exalter","رافع من يشاء بفضله"],
+[24,'المعز','Al-Mu\'izz','Аль-Муизз',"Aziz qiluvchi","Возвеличивающий","Bestower of Honour","مانح العزة لمن يشاء"],
+[25,'المذل','Al-Muzil','Аль-Музилл',"Хор qiluvchi","Унижающий недостойных","Giver of Dishonour","مُذل من يشاء بعدله"],
+[26,'السميع','As-Sami\'','Ас-Сами',"Hamma narsani eshituvchi","Всеслышащий","The All-Hearing","المحيط سمعه بكل شيء"],
+[27,'البصير','Al-Basir','Аль-Басир',"Hamma narsani ko'ruvchi","Всевидящий","The All-Seeing","المحيط بصره بكل شيء"],
+[28,'الحكم','Al-Hakam','Аль-Хакам',"Hakam, Hukm qiluvchi","Судья","The Judge","الفاصل بالحق بين خلقه"],
+[29,'العدل','Al-Adl','Аль-Адль',"Adolatli","Справедливый","The Utterly Just","المنزّه عن كل ظلم"],
+[30,'اللطيف','Al-Latif','Аль-Латыф',"Nozik, Mehribon","Проницательный, Добрый","The Kind, Subtle","الرفيق بعباده في تدبيره"],
+[31,'الخبير','Al-Khabir','Аль-Хабир',"Hamma narsadan xabardor","Всеведущий","The All-Aware","العالم ببواطن الأمور"],
+[32,'الحليم','Al-Halim','Аль-Халим',"Yumshoq muomalali, Sabrli","Кроткий","The Forbearing","الصبور الذي لا يعجل بالعقوبة"],
+[33,'العظيم','Al-Azim','Аль-Азым',"Buyuk, Ulug'","Великий","The Magnificent","ذو العظمة التي لا تُدرك"],
+[34,'الغفور','Al-Ghafur','Аль-Гафур',"Kechiruvchi","Прощающий","The All-Forgiving","الساتر للذنوب الغافر لها"],
+[35,'الشكور','Ash-Shakur','Аш-Шакур',"Shukrni qadrlaydigan","Благодарный","The Grateful","المُثيب على القليل من الطاعة"],
+[36,'العلي','Al-Ali','Аль-Али',"Yuksak, Oliy","Всевышний","The Sublimely Exalted","المتعالي فوق كل شيء"],
+[37,'الكبير','Al-Kabir','Аль-Кабир',"Buyuk","Величайший","The Great","الأعظم من كل شيء"],
+[38,'الحفيظ','Al-Hafiz','Аль-Хафиз',"Saqlovchi, Himoyachi","Хранитель","The Preserver","الحافظ لكل شيء من الزوال"],
+[39,'المقيت','Al-Muqit','Аль-Мукит',"Rizq va kuch beruvchi","Питающий","The Nourisher","الموصل الأقوات لكل مخلوق"],
+[40,'الحسيب','Al-Hasib','Аль-Хасиб',"Hisob-kitob qiluvchi","Учитывающий","The Reckoner","الكافي المحاسب لعباده"],
+[41,'الجليل','Al-Jalil','Аль-Джалиль',"Ulug'vor","Величественный","The Majestic","صاحب الجلال والعظمة"],
+[42,'الكريم','Al-Karim','Аль-Карим',"Saxovatli, Karam qiluvchi","Щедрый","The Bountiful","كثير الخير والعطاء"],
+[43,'الرقيب','Ar-Raqib','Ар-Ракыб',"Kuzatib turuvchi","Наблюдающий","The Watchful","المطلع على كل شيء"],
+[44,'المجيب','Al-Mujib','Аль-Муджиб',"Duolarga javob beruvchi","Отвечающий на молитвы","The Responsive","المستجيب لدعاء من دعاه"],
+[45,'الواسع','Al-Wasi\'','Аль-Васи',"Cheksiz keng","Всеобъемлющий","The All-Encompassing","الواسع العلم والرحمة والعطاء"],
+[46,'الحكيم','Al-Hakim','Аль-Хаким',"Hikmatli, Dono","Мудрый","The Wise","صاحب الحكمة في كل تدبير"],
+[47,'الودود','Al-Wadud','Аль-Вадуд',"Sevuvchi, Mehr-muhabbatli","Любящий","The Loving","المحب لأوليائه المحبوب منهم"],
+[48,'المجيد','Al-Majid','Аль-Маджид',"Shon-shuhratli, Ulug'","Славный","The All Glorious","صاحب المجد والشرف الكامل"],
+[49,'الباعث','Al-Ba\'ith','Аль-Баис',"O'liklarni tiriltiruvchi","Воскрешающий","Raiser of the Dead","مُحيي الموتى يوم القيامة"],
+[50,'الشهيد','Ash-Shahid','Аш-Шахид',"Guvoh, Shohid","Свидетель","The Witness","المطلع الحاضر على كل شيء"],
+[51,'الحق','Al-Haqq','Аль-Хакк',"Haq, Haqiqat","Истина","The Truth","الثابت الذي لا يزول"],
+[52,'الوكيل','Al-Wakil','Аль-Вакиль',"Ishonchli vakil, Tayanch","Попечитель","The Trustee","الكافي لمن توكل عليه"],
+[53,'القوي','Al-Qawiyy','Аль-Кавий',"Kuch-qudrat egasi","Всесильный","The Strong","صاحب القوة الكاملة"],
+[54,'المتين','Al-Matin','Аль-Матин',"Mustahkam, Barqaror","Твёрдый","The Firm","شديد القوة الذي لا يتعب"],
+[55,'الولي','Al-Wali','Аль-Валий',"Homiy, Do'st","Покровитель","The Protecting Friend","الناصر المتولي لأمور عباده"],
+[56,'الحميد','Al-Hamid','Аль-Хамид',"Hamd-sanoga loyiq","Достохвальный","The All Praise Worthy","المستحق للحمد في كل حال"],
+[57,'المحصي','Al-Muhsi','Аль-Мухси',"Har narsani hisoblovchi","Исчисляющий","The Accounter","المحيط علمه بعدد كل شيء"],
+[58,'المبدئ','Al-Mubdi\'','Аль-Мубди',"Boshlovchi, Ijod qiluvchi","Начинающий творение","The Originator","مُنشئ الخلق أول مرة"],
+[59,'المعيد','Al-Mu\'id','Аль-Муид',"Qayta tiriltiruvchi","Возвращающий","The Reinstater","مُعيد الخلق بعد فنائه"],
+[60,'المحيي','Al-Muhyi','Аль-Мухьи',"Hayot beruvchi","Оживляющий","Giver of Life","مانح الحياة للموات"],
+[61,'المميت','Al-Mumit','Аль-Мумит',"O'lim beruvchi","Умерщвляющий","Bringer of Death","مُقدّر الموت على كل حي"],
+[62,'الحي','Al-Hayy','Аль-Хайй',"Mangu tirik","Вечно живой","The Ever Living","الحي الذي لا يموت"],
+[63,'القيوم','Al-Qayyum','Аль-Каюм',"O'z-o'zidan mavjud","Сущий, Вседержитель","Self Subsisting","القائم بتدبير كل شيء"],
+[64,'الواجد','Al-Wajid','Аль-Ваджид',"Topuvchi, Boy","Изобилующий","The Finder","الغني الذي لا يفتقر"],
+[65,'الماجد','Al-Majid','Аль-Маджид',"Ulug'vor, Shonli","Величавый","The Illustrious","صاحب الشرف والكرم الواسع"],
+[66,'الواحد','Al-Wahid','Аль-Вахид',"Yagona","Единственный","The One","المتفرد في ذاته وصفاته"],
+[67,'الاحد','Al-Ahad','Аль-Ахад',"Bir, Yakka-yagona","Единый","The Unique","المنفرد الذي لا شريك له"],
+[68,'الصمد','As-Samad','Ас-Самад',"Ehtiyojsiz, Mangu suyanch","Вечное прибежище","The Eternal Refuge","المقصود في الحوائج"],
+[69,'القادر','Al-Qadir','Аль-Кадир',"Qudratli, Qodir","Могущий","The All Capable","صاحب القدرة على كل شيء"],
+[70,'المقتدر','Al-Muqtadir','Аль-Муктадир',"Cheksiz qudrat egasi","Всеопределяющий","The Dominant","الكامل القدرة"],
+[71,'المقدم','Al-Muqaddim','Аль-Мукаддим',"Oldinga suruvchi","Выдвигающий вперёд","The Expediter","مُقدّم من يشاء بحكمته"],
+[72,'المؤخر','Al-Mu\'akhkhir','Аль-Муаххир',"Ortga suruvchi","Отодвигающий назад","The Delayer","مُؤخر من يشاء بحكمته"],
+[73,'الأول','Al-Awwal','Аль-Авваль',"Birinchi, Azaliy","Первый","The First","الذي ليس قبله شيء"],
+[74,'الآخر','Al-Akhir','Аль-Ахир',"Oxirgi, Abadiy","Последний","The Last","الذي ليس بعده شيء"],
+[75,'الظاهر','Az-Zahir','Аз-Захир',"Zohir, Ravshan","Явный","The Manifest","الظاهر بالأدلة والبراهين"],
+[76,'الباطن','Al-Batin','Аль-Батын',"Botin, Yashirin","Скрытый","The Hidden","العالم بخفايا الأمور"],
+[77,'الوالي','Al-Wali','Аль-Валий',"Boshqaruvchi, Ega","Правящий","The Patron","المتولي لتدبير الخلق"],
+[78,'المتعالي','Al-Muta\'ali','Аль-Мутаали',"Yuksak, Ulug'langan","Превознесённый","The Self Exalted","المنزّه عن مشابهة خلقه"],
+[79,'البر','Al-Barr','Аль-Барр',"Yaxshilik qiluvchi","Благостный","The Most Kind","كثير الإحسان لخلقه"],
+[80,'التواب','At-Tawwab','Ат-Тавваб',"Tavbani qabul qiluvchi","Принимающий покаяние","The Ever-Pardoning","القابل لتوبة عباده"],
+[81,'المنتقم','Al-Muntaqim','Аль-Мунтаким',"Jazo beruvchi","Мстящий","The Avenger","المعاقب لمن يشاء بعدله"],
+[82,'العفو','Al-Afuww','Аль-Афувв',"Afv etuvchi","Прощающий полностью","The Pardoner","المتجاوز عن ذنوب عباده"],
+[83,'الرؤوف','Ar-Ra\'uf','Ар-Рауф',"Rauf, Mehr-shafqatli","Сострадательный","The Compassionate","شديد الرحمة واللطف"],
+[84,'مالك الملك','Malik-ul-Mulk','Малик уль-Мульк',"Mulk egasi","Владыка всего сущего","Owner of all Sovereignty","مالك كل شيء يتصرف فيه كيف يشاء"],
+[85,'ذو الجلال و الإكرام','Dhul-Jalali wal-Ikram','Зуль-Джаляли валь-Икрам',"Ulug'lik va karam egasi","Обладатель величия и щедрости","Lord of Majesty and Generosity","صاحب العظمة والكرم"],
+[86,'المقسط','Al-Muqsit','Аль-Муксит',"Adolat o'rnatuvchi","Справедливо воздающий","The Equitable","العادل في أحكامه"],
+[87,'الجامع','Al-Jami\'','Аль-Джами',"Jamlovchi, Birlashtiruvchi","Собирающий","The Gatherer","جامع الخلق يوم القيامة"],
+[88,'الغني','Al-Ghani','Аль-Гани',"Boy, Ehtiyojsiz","Ни в чём не нуждающийся","The All Rich","المستغني عن كل شيء"],
+[89,'المغني','Al-Mughni','Аль-Мугни',"Boylik beruvchi","Обогащающий","The Enricher","مُغني من يشاء من عباده"],
+[90,'المانع','Al-Mani\'','Аль-Мани',"To'suvchi, Himoyachi","Предотвращающий","The Withholder","المانع لما لا يريد وقوعه"],
+[91,'الضآر','Ad-Darr','Ад-Дарр',"Zarar yetkazuvchi (hikmat bilan)","Наносящий вред по мудрости","The Distresser","خالق الضر لمن يشاء بحكمته"],
+[92,'النافع','An-Nafi\'','Ан-Нафи',"Foyda beruvchi","Приносящий пользу","The Propitious","خالق النفع لمن يشاء برحمته"],
+[93,'النور','An-Nur','Ан-Нур',"Nur","Свет","The Light","منوّر السماوات والأرض"],
+[94,'الهادي','Al-Hadi','Аль-Хади',"To'g'ri yo'lga boshlovchi","Наставляющий на путь","The Guide","المرشد إلى طريق الحق"],
+[95,'البديع','Al-Badi\'','Аль-Бади',"Misolsiz yaratuvchi","Творящий без прообраза","The Incomparable","مُبدع الخلق على غير مثال"],
+[96,'الباقي','Al-Baqi','Аль-Баки',"Mangu qoluvchi","Вечно пребывающий","The Everlasting","الدائم الذي لا يفنى"],
+[97,'الوارث','Al-Warith','Аль-Варис',"Merosxo'r, Barchaning egasi","Наследующий всё","The Heir","الباقي بعد فناء الخلق"],
+[98,'الرشيد','Ar-Rashid','Ар-Рашид',"To'g'ri yo'l ko'rsatuvchi","Направляющий на путь истины","The Guide, Teacher","المرشد لعباده إلى ما فيه صلاحهم"],
+[99,'الصبور','As-Sabur','Ас-Сабур',"Sabrli","Терпеливый","The Patient","الذي لا يعجل بالعقوبة"]
+];
+const NAMES99=NAMES99_RAW.map(r=>({num:r[0],ar:r[1],tr:r[2],trRu:r[3],m:{uz:r[4],ru:r[5],en:r[6],ar:r[7]}}));
+
+let activeIdx=0,count=0,totalAll=0,rounds=0;
+let animBead=-1,animProgress=0,animFrame=null;
+let sortMode='none',searchQ='',n99Query='';
+
+/* ============ SPLASH ============ */
 document.getElementById('enterBtn').addEventListener('click',()=>{
-  document.getElementById('bismillahSplash').classList.add('hide');
+document.getElementById('bismillahSplash').classList.add('hide');
 });
-
-// Dark mode
-document.getElementById('themeToggle').addEventListener('click',()=>{
-  isDark=!isDark;
-  document.body.classList.toggle('dark',isDark);
-  document.getElementById('themeToggle').textContent=isDark?'☀️ Kunduz':'🌙 Tungi';
-  drawTasbeh(); scheduleSave();
+function buildSplashLangs(){
+const wrap=document.getElementById('splashLangs');
+wrap.innerHTML='';
+['uz','ar','ru','en'].forEach(l=>{
+const b=document.createElement('button');
+b.className='splash-lang-btn'+(l===currentLang?' active':'');
+b.textContent=LANG_LABELS[l];
+b.addEventListener('click',()=>setLanguage(l));
+wrap.appendChild(b);
 });
+}
 
-// Save/Load
+/* ============ LANG SWITCH (top bar) ============ */
+function buildLangSwitch(){
+const wrap=document.getElementById('langSwitch');
+wrap.innerHTML='';
+['uz','ar','ru','en'].forEach(l=>{
+const b=document.createElement('button');
+b.className='lang-btn'+(l===currentLang?' active':'');
+b.textContent=LANG_LABELS[l];
+b.addEventListener('click',()=>setLanguage(l));
+wrap.appendChild(b);
+});
+}
+
+function setLanguage(lang){
+currentLang=lang;
+document.documentElement.lang=lang;
+document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+applyStaticText();
+buildSplashLangs();
+buildLangSwitch();
+renderList();renderGlobalStats();updateUI();render99List();
+const z=zikirList[activeIdx];
+document.getElementById('activeMeaning').textContent=z.meaning[currentLang]||z.meaning.uz||'';
+document.getElementById('activeDesc').textContent=(z.desc&&(z.desc[currentLang]||z.desc.uz))||'';
+scheduleSave();
+}
+
+function applyStaticText(){
+document.getElementById('splashSub').textContent=t('splashSub');
+document.getElementById('enterBtn').textContent=t('enterBtn');
+document.getElementById('bgLbl').textContent=t('bgLbl');
+document.getElementById('themeToggle').textContent=isDark?t('themeDay'):t('themeNight');
+document.getElementById('saveIndicator').textContent=t('saved');
+document.getElementById('headerTitle').textContent=t('headerTitle');
+document.getElementById('countSmallLbl').textContent=t('countSmall');
+document.getElementById('lblTotal').textContent=t('lblTotal');
+document.getElementById('lblRounds').textContent=t('lblRounds');
+document.getElementById('lbl99').textContent=t('lbl99');
+document.getElementById('btnTap').textContent=t('btnTap');
+document.getElementById('btnReset').textContent=t('btnReset');
+document.getElementById('open99Btn').textContent=t('names99Btn');
+document.getElementById('gsTitle').textContent=t('gsTitle');
+document.getElementById('libLbl').textContent=t('libLbl');
+document.getElementById('sortBtn').textContent=sortMode==='az'?t('sortOrder'):t('sortAz');
+document.getElementById('sortCntBtn').textContent=sortMode==='cnt'?t('sortOrder'):t('sortCnt');
+document.getElementById('searchBox').placeholder=t('searchPh');
+document.getElementById('addLbl').textContent=t('addLbl');
+document.getElementById('newName').placeholder=t('namePh');
+document.getElementById('newMeaning').placeholder=t('meaningPh');
+document.getElementById('newDesc').placeholder=t('descPh');
+document.getElementById('addBtn').textContent=t('addBtn');
+document.getElementById('resetAllBtn').textContent=t('resetAll');
+document.getElementById('n99Title').textContent=t('n99Title');
+document.getElementById('n99Search').placeholder=t('n99SearchPh');
+document.getElementById('roundBadge').textContent=t('roundBadge')(rounds+1);
+}
+
+/* ============ Save/Load ============ */
 function saveAll(){
-  localStorage.setItem(LS_KEY,JSON.stringify({zikirList,activeIdx,count,totalAll,rounds,bgColor,isDark}));
-  showSaved();
+localStorage.setItem(LS_KEY,JSON.stringify({zikirList,activeIdx,count,totalAll,rounds,bgColor,isDark,currentLang}));
+showSaved();
+}
+function migrateOld(){
+try{
+const raw=localStorage.getItem(LS_KEY_OLD);
+if(!raw)return false;
+const d=JSON.parse(raw);
+if(d.zikirList&&d.zikirList.length){
+d.zikirList.forEach(oldZ=>{
+if(typeof oldZ.meaning==='string'){
+const match=zikirList.find(z=>z.name===oldZ.name);
+if(!match){
+zikirList.push({name:oldZ.name,meaning:{uz:oldZ.meaning,ru:oldZ.meaning,en:oldZ.meaning,ar:oldZ.meaning},desc:{uz:oldZ.desc||'',ru:oldZ.desc||'',en:oldZ.desc||'',ar:oldZ.desc||''},cnt:0,totalCnt:oldZ.totalCnt||oldZ.cnt||0});
+}else{
+match.totalCnt=oldZ.totalCnt||oldZ.cnt||0;
+}
+}
+});
+}
+if(d.activeIdx!==undefined&&d.activeIdx<zikirList.length)activeIdx=d.activeIdx;
+if(d.count!==undefined)count=d.count;
+if(d.totalAll!==undefined)totalAll=d.totalAll;
+if(d.rounds!==undefined)rounds=d.rounds;
+if(d.bgColor)bgColor=d.bgColor;
+if(d.isDark){isDark=true;document.body.classList.add('dark');}
+return true;
+}catch(e){return false;}
 }
 function loadAll(){
-  try{
-    const raw=localStorage.getItem(LS_KEY);
-    if(!raw) return false;
-    const d=JSON.parse(raw);
-    if(d.zikirList&&d.zikirList.length){zikirList=d.zikirList;zikirList.forEach(z=>{if(z.totalCnt===undefined)z.totalCnt=z.cnt||0;});}
-    if(d.activeIdx!==undefined&&d.activeIdx<zikirList.length) activeIdx=d.activeIdx;
-    if(d.count!==undefined) count=d.count;
-    if(d.totalAll!==undefined) totalAll=d.totalAll;
-    if(d.rounds!==undefined) rounds=d.rounds;
-    if(d.bgColor) bgColor=d.bgColor;
-    if(d.isDark){isDark=true;document.body.classList.add('dark');document.getElementById('themeToggle').textContent='☀️ Kunduz';}
-    return true;
-  }catch(e){return false;}
+try{
+const raw=localStorage.getItem(LS_KEY);
+if(!raw)return migrateOld();
+const d=JSON.parse(raw);
+if(d.zikirList&&d.zikirList.length)zikirList=d.zikirList;
+if(d.activeIdx!==undefined&&d.activeIdx<zikirList.length)activeIdx=d.activeIdx;
+if(d.count!==undefined)count=d.count;
+if(d.totalAll!==undefined)totalAll=d.totalAll;
+if(d.rounds!==undefined)rounds=d.rounds;
+if(d.bgColor)bgColor=d.bgColor;
+if(d.isDark){isDark=true;document.body.classList.add('dark');}
+if(d.currentLang)currentLang=d.currentLang;
+return true;
+}catch(e){return false;}
 }
 let saveTimer=null;
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveAll,400);}
 let saveIndTimer=null;
 function showSaved(){const el=document.getElementById('saveIndicator');el.classList.add('show');clearTimeout(saveIndTimer);saveIndTimer=setTimeout(()=>el.classList.remove('show'),1500);}
 
-// BG
+/* ============ Dark mode ============ */
+document.getElementById('themeToggle').addEventListener('click',()=>{
+isDark=!isDark;
+document.body.classList.toggle('dark',isDark);
+document.getElementById('themeToggle').textContent=isDark?t('themeDay'):t('themeNight');
+drawTasbeh();scheduleSave();
+});
+
+/* ============ BG ============ */
 const BG_PRESETS=['#f5f0ff','#f0fff5','#fff8f0','#f0f5ff','#fffdf0','#0f0020','#001020'];
 let bgColor='#f5f0ff';
 function applyBg(save=true){document.body.style.background=bgColor;if(save)scheduleSave();}
 const swatchEl=document.getElementById('swatches');
 BG_PRESETS.forEach((c,i)=>{
-  const s=document.createElement('div');
-  s.className='swatch';s.style.background=c;s.style.border='1px solid rgba(0,0,0,0.08)';
-  s.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));s.classList.add('active');bgColor=c;document.getElementById('customColor').value=c;applyBg();});
-  swatchEl.appendChild(s);
+const s=document.createElement('div');
+s.className='swatch';s.style.background=c;s.style.border='1px solid rgba(0,0,0,0.08)';
+s.addEventListener('click',()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));s.classList.add('active');bgColor=c;document.getElementById('customColor').value=c;applyBg();});
+swatchEl.appendChild(s);
 });
 document.getElementById('customColor').addEventListener('input',e=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));bgColor=e.target.value;applyBg();});
 function syncSwatches(){document.querySelectorAll('.swatch').forEach((s,i)=>{s.classList.toggle('active',BG_PRESETS[i]===bgColor);});document.getElementById('customColor').value=bgColor;}
 
-// Data
-let zikirList=[
-  {name:'SubhanAllah',meaning:'Alloh pokdir',desc:"Namozdan keyin 33 marta aytiladi. Alloh hamma kamchilik va nuqsonlardan pokdir.",cnt:0,totalCnt:0},
-  {name:'Alhamdulillah',meaning:"Allohga hamd bo'lsin",desc:"Namozdan keyin 33 marta aytiladi. Allohga shukrona bildirishning eng go'zal usuli.",cnt:0,totalCnt:0},
-  {name:'Allahu Akbar',meaning:'Alloh buyukdir',desc:"Namozdan keyin 33 marta aytiladi. Allohning buyukligi va azamatini tan olish.",cnt:0,totalCnt:0},
-  {name:'La ilaha illallah',meaning:"Allohdan o'zga iloh yo'q",desc:"Kalima tayyiba. Islomning asosiy e'tiqodini ifodalovchi eng muqaddas zikr.",cnt:0,totalCnt:0},
-  {name:'Astaghfirullah',meaning:"Allohdan mag'firat so'rayman",desc:"Gunohlar uchun kechirim so'rash. Kuniga 100 marta aytish tavsiya etiladi.",cnt:0,totalCnt:0},
-  {name:'Allahuma salli ala Muhammad',meaning:"Payg'ambarga salavot",desc:"Payg'ambar s.a.v. ga salavot. Har bir salavot uchun 10 marta rahmat yog'iladi.",cnt:0,totalCnt:0},
-  {name:'La hawla wala quwwata illa billah',meaning:"Kuch faqat Allohdadir",desc:"Jannat xazinalaridan biri. Qiyinchilikda va og'ir paytlarda aytiladi.",cnt:0,totalCnt:0},
-  {name:'Laa ilaaha illallaahu Malikul Haqqul Mubiin',meaning:"Ilohliği ochiq, ravshan bo'lgan, yagona Alloh",desc:"Faqrlikdan omonda va qabr zulmatidan xotirjamlikda bo'ladi. Bu kalima bilan boylikni jalb qilib, jannat eshigini taqqillatgan bo'ladi.",cnt:0,totalCnt:0},
-  {name:'Ya Maalikul Mulk',meaning:"Ey mulklar egasi",desc:"Allohning Al-Malik ismi bilan murojaat. Mulk va rizqni faqat Alloh beradi va tortib oladi. Qiyin ishlarda va rizq uchun ko'p aytiladi.",cnt:0,totalCnt:0},
-];
-let activeIdx=0,count=0,totalAll=0,rounds=0;
-let animBead=-1,animProgress=0,animFrame=null;
-let sortMode='none',searchQ='';
-
+/* ============ ZIKIR LIST RENDER ============ */
 function renderList(){
-  let list=zikirList.map((z,i)=>({...z,_i:i}));
-  if(searchQ) list=list.filter(z=>z.name.toLowerCase().includes(searchQ.toLowerCase())||z.meaning.toLowerCase().includes(searchQ.toLowerCase()));
-  if(sortMode==='az') list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
-  else if(sortMode==='cnt') list=[...list].sort((a,b)=>(b.totalCnt||0)-(a.totalCnt||0));
-  const el=document.getElementById('zikirListEl');
-  el.innerHTML='';
-  if(!list.length){el.innerHTML='<div class="no-results">Topilmadi</div>';return;}
-  list.forEach(z=>{
-    const row=document.createElement('div');
-    row.className='zitem'+(z._i===activeIdx?' active':'');
-    row.innerHTML=`<span class="zitem-num">${z._i+1}</span><div class="zitem-info"><div class="zitem-name">${z.name}</div><div class="zitem-meaning">${z.meaning}</div></div><span class="zitem-cnt">${z.totalCnt||0}</span><button class="zitem-del" data-idx="${z._i}">✕</button>`;
-    row.querySelector('.zitem-del').addEventListener('click',e=>{e.stopPropagation();if(zikirList.length<=1)return;zikirList.splice(z._i,1);if(activeIdx>=zikirList.length)activeIdx=zikirList.length-1;selectZikir(activeIdx);});
-    row.addEventListener('click',()=>selectZikir(z._i));
-    el.appendChild(row);
-  });
-  document.getElementById('libCount').textContent=zikirList.length;
+let list=zikirList.map((z,i)=>({...z,_i:i}));
+if(searchQ){
+const q=searchQ.toLowerCase();
+list=list.filter(z=>z.name.toLowerCase().includes(q)||(z.meaning[currentLang]||'').toLowerCase().includes(q));
+}
+if(sortMode==='az')list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
+else if(sortMode==='cnt')list=[...list].sort((a,b)=>(b.totalCnt||0)-(a.totalCnt||0));
+const el=document.getElementById('zikirListEl');
+el.innerHTML='';
+if(!list.length){el.innerHTML=`<div class="no-results">${t('noResults')}</div>`;return;}
+list.forEach(z=>{
+const row=document.createElement('div');
+row.className='zitem'+(z._i===activeIdx?' active':'');
+const meaning=z.meaning[currentLang]||z.meaning.uz||'';
+row.innerHTML=`<span class="zitem-num">${z._i+1}</span><div class="zitem-info"><div class="zitem-name">${z.name}</div><div class="zitem-meaning">${meaning}</div></div><span class="zitem-cnt">${z.totalCnt||0}</span><button class="zitem-del" data-idx="${z._i}">✕</button>`;
+row.querySelector('.zitem-del').addEventListener('click',e=>{e.stopPropagation();if(zikirList.length<=1)return;zikirList.splice(z._i,1);if(activeIdx>=zikirList.length)activeIdx=zikirList.length-1;selectZikir(activeIdx);});
+row.addEventListener('click',()=>selectZikir(z._i));
+el.appendChild(row);
+});
+document.getElementById('libCount').textContent=zikirList.length;
 }
 
 function renderGlobalStats(){
-  const el=document.getElementById('globalStatsList');
-  const sorted=[...zikirList].filter(z=>(z.totalCnt||0)>0).sort((a,b)=>(b.totalCnt||0)-(a.totalCnt||0));
-  if(!sorted.length){el.innerHTML='<div class="gs-empty">Hali zikr aytilmagan</div>';return;}
-  const max=sorted[0].totalCnt||1;
-  el.innerHTML=sorted.map(z=>`<div class="gs-row"><span class="gs-name">${z.name}</span><span class="gs-val">${z.totalCnt||0}</span><div class="gs-bar-wrap"><div class="gs-bar" style="width:${Math.round(((z.totalCnt||0)/max)*100)}%"></div></div></div>`).join('');
+const el=document.getElementById('globalStatsList');
+const sorted=[...zikirList].filter(z=>(z.totalCnt||0)>0).sort((a,b)=>(b.totalCnt||0)-(a.totalCnt||0));
+if(!sorted.length){el.innerHTML=`<div class="gs-empty">${t('gsEmpty')}</div>`;return;}
+const max=sorted[0].totalCnt||1;
+el.innerHTML=sorted.map(z=>`<div class="gs-row"><span class="gs-name">${z.name}</span><span class="gs-val">${z.totalCnt||0}</span><div class="gs-bar-wrap"><div class="gs-bar" style="width:${Math.round(((z.totalCnt||0)/max)*100)}%"></div></div></div>`).join('');
 }
 
 function selectZikir(idx,resetCounts=true){
-  activeIdx=idx;
-  if(resetCounts){count=0;totalAll=0;rounds=0;}
-  const z=zikirList[idx];
-  document.getElementById('activeName').textContent=z.name;
-  document.getElementById('activeMeaning').textContent=z.meaning;
-  document.getElementById('activeDesc').textContent=z.desc||'';
-  renderList();renderGlobalStats();updateUI();drawTasbeh();scheduleSave();
+activeIdx=idx;
+if(resetCounts){count=0;totalAll=0;rounds=0;}
+const z=zikirList[idx];
+document.getElementById('activeName').textContent=z.name;
+document.getElementById('activeMeaning').textContent=z.meaning[currentLang]||z.meaning.uz||'';
+document.getElementById('activeDesc').textContent=(z.desc&&(z.desc[currentLang]||z.desc.uz))||'';
+renderList();renderGlobalStats();updateUI();drawTasbeh();scheduleSave();
 }
 
-// Canvas
+/* ============ Canvas ============ */
 function getBeadPos(i){const a=(i/BEADS)*Math.PI*2-Math.PI/2;return{x:CX+R*Math.cos(a),y:CY+R*Math.sin(a)};}
 function drawTasbeh(){
-  ctx.clearRect(0,0,240,240);
-  ctx.beginPath();ctx.arc(CX,CY,R,0,Math.PI*2);
-  ctx.strokeStyle=isDark?'rgba(139,115,85,0.4)':'rgba(180,150,100,0.35)';
-  ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
-  for(let i=0;i<BEADS;i++){
-    const p=getBeadPos(i);
-    const done=i<count,isAnim=i===animBead;
-    let rad=8;if(isAnim)rad=8+3*Math.sin(animProgress*Math.PI);
-    if(!isDark){ctx.beginPath();ctx.arc(p.x+1,p.y+2,rad,0,Math.PI*2);ctx.fillStyle='rgba(124,92,191,0.12)';ctx.fill();}
-    ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);
-    if(isAnim){const g=ctx.createRadialGradient(p.x-2,p.y-2,1,p.x,p.y,rad);g.addColorStop(0,'#FFD700');g.addColorStop(1,'#C8860A');ctx.fillStyle=g;}
-    else if(done){const g=ctx.createRadialGradient(p.x-2,p.y-2,1,p.x,p.y,rad);g.addColorStop(0,isDark?'#D0C0FF':'#C0A0FF');g.addColorStop(1,isDark?'#8060C0':'#9B6FE0');ctx.fillStyle=g;}
-    else{const g=ctx.createRadialGradient(p.x-2,p.y-2,1,p.x,p.y,rad);g.addColorStop(0,isDark?'#9B7FD0':'#B090E0');g.addColorStop(1,isDark?'#5A3D9F':'#7C5CBF');ctx.fillStyle=g;}
-    ctx.fill();
-    ctx.strokeStyle=isAnim?'#A07808':(done?(isDark?'#9B6FE0':'#8060C0'):(isDark?'#4A2D8F':'#6B4BAF'));
-    ctx.lineWidth=1;ctx.stroke();
-    ctx.beginPath();ctx.arc(p.x-2,p.y-2,2,0,Math.PI*2);
-    ctx.fillStyle='rgba(255,255,255,0.4)';ctx.fill();
-  }
-  const gg=ctx.createRadialGradient(CX-3,CY-R-8,1,CX,CY-R-5,11);
-  gg.addColorStop(0,'#FFE040');gg.addColorStop(1,'#C8860A');
-  ctx.beginPath();ctx.arc(CX,CY-R-5,11,0,Math.PI*2);ctx.fillStyle=gg;ctx.fill();
-  ctx.strokeStyle='#A07808';ctx.lineWidth=1.5;ctx.stroke();
-  ctx.beginPath();ctx.arc(CX-3,CY-R-8,3,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,0.5)';ctx.fill();
-  ctx.beginPath();ctx.moveTo(CX,CY-R-16);ctx.lineTo(CX,CY-R+6);
-  ctx.strokeStyle=isDark?'#8B7355':'#A0855A';ctx.lineWidth=2;ctx.stroke();
-  ctx.font='700 14px Inter,sans-serif';
-  ctx.fillStyle=isDark?'#C0A0FF':'#7C5CBF';
-  ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(count+'/'+BEADS,CX,CY);
+ctx.clearRect(0,0,240,240);
+ctx.beginPath();ctx.arc(CX,CY,R,0,Math.PI*2);
+ctx.strokeStyle=isDark?'rgba(139,115,85,0.4)':'rgba(180,150,100,0.35)';
+ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.stroke();ctx.setLineDash([]);
+for(let i=0;i<BEADS;i++){
+const p=getBeadPos(i);
+const done=i<count,isAnim=i===animBead;
+let rad=8;if(isAnim)rad=8+3*Math.sin(animProgress*Math.PI);
+if(!isDark){ctx.beginPath();ctx.arc(p.x+1,p.y+2,rad,0,Math.PI*2);ctx.fillStyle='rgba(124,92,191,0.12)';ctx.fill();}
+ctx.beginPath();ctx.arc(p.x,p.y,rad,0,Math.PI*2);
+if(isAnim){const g=ctx.createRadialGradient(p.x-2,p.y-2,1,p.x,p.y,rad);g.addColorStop(0,'#FFD700');g.addColorStop(1,'#C8860A');ctx.fillStyle=g;}
+else if(done){const g=ctx.createRadialGradient(p.x-2,p.y-2,1,p.x,p.y,rad);g.addColorStop(0,isDark?'#D0C0FF':'#C0A0FF');g.addColorStop(1,isDark?'#8060C0':'#9B6FE0');ctx.fillStyle=g;}
+else{const g=ctx.createRadialGradient(p.x-2,p.y-2,1,p.x,p.y,rad);g.addColorStop(0,isDark?'#9B7FD0':'#B090E0');g.addColorStop(1,isDark?'#5A3D9F':'#7C5CBF');ctx.fillStyle=g;}
+ctx.fill();
+ctx.strokeStyle=isAnim?'#A07808':(done?(isDark?'#9B6FE0':'#8060C0'):(isDark?'#4A2D8F':'#6B4BAF'));
+ctx.lineWidth=1;ctx.stroke();
+ctx.beginPath();ctx.arc(p.x-2,p.y-2,2,0,Math.PI*2);
+ctx.fillStyle='rgba(255,255,255,0.4)';ctx.fill();
 }
-
+const gg=ctx.createRadialGradient(CX-3,CY-R-8,1,CX,CY-R-5,11);
+gg.addColorStop(0,'#FFE040');gg.addColorStop(1,'#C8860A');
+ctx.beginPath();ctx.arc(CX,CY-R-5,11,0,Math.PI*2);ctx.fillStyle=gg;ctx.fill();
+ctx.strokeStyle='#A07808';ctx.lineWidth=1.5;ctx.stroke();
+ctx.beginPath();ctx.arc(CX-3,CY-R-8,3,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,0.5)';ctx.fill();
+ctx.beginPath();ctx.moveTo(CX,CY-R-16);ctx.lineTo(CX,CY-R+6);
+ctx.strokeStyle=isDark?'#8B7355':'#A0855A';ctx.lineWidth=2;ctx.stroke();
+ctx.font='700 14px Inter,sans-serif';
+ctx.fillStyle=isDark?'#C0A0FF':'#7C5CBF';
+ctx.textAlign='center';ctx.textBaseline='middle';
+ctx.fillText(count+'/'+BEADS,CX,CY);
+}
 function animateBead(idx){
-  if(animFrame)cancelAnimationFrame(animFrame);
-  animBead=idx;animProgress=0;
-  const start=performance.now();
-  function step(now){animProgress=Math.min((now-start)/250,1);drawTasbeh();if(animProgress<1)animFrame=requestAnimationFrame(step);else{animBead=-1;drawTasbeh();}}
-  animFrame=requestAnimationFrame(step);
+if(animFrame)cancelAnimationFrame(animFrame);
+animBead=idx;animProgress=0;
+const start=performance.now();
+function step(now){animProgress=Math.min((now-start)/250,1);drawTasbeh();if(animProgress<1)animFrame=requestAnimationFrame(step);else{animBead=-1;drawTasbeh();}}
+animFrame=requestAnimationFrame(step);
 }
-
 function updateUI(){
-  document.getElementById('countNum').textContent=count;
-  document.getElementById('totalAll').textContent=totalAll;
-  document.getElementById('totalRounds').textContent=rounds;
-  document.getElementById('total99').textContent=Math.min(totalAll,99)+'/99';
-  document.getElementById('roundBadge').textContent='✦ '+(rounds+1)+'-tur · 33 ta munchoq ✦';
-  document.getElementById('progressFill').style.width=(count/BEADS*100)+'%';
+document.getElementById('countNum').textContent=count;
+document.getElementById('totalAll').textContent=totalAll;
+document.getElementById('totalRounds').textContent=rounds;
+document.getElementById('total99').textContent=Math.min(totalAll,99)+'/99';
+document.getElementById('roundBadge').textContent=t('roundBadge')(rounds+1);
+document.getElementById('progressFill').style.width=(count/BEADS*100)+'%';
 }
 
-// Ripple
+/* ============ Ripple ============ */
 function addRipple(btn,e){
-  const r=document.createElement('span');
-  r.className='ripple';
-  const rect=btn.getBoundingClientRect();
-  const size=Math.max(btn.offsetWidth,btn.offsetHeight);
-  r.style.width=r.style.height=size+'px';
-  r.style.left=(e.clientX-rect.left-size/2)+'px';
-  r.style.top=(e.clientY-rect.top-size/2)+'px';
-  btn.appendChild(r);
-  setTimeout(()=>r.remove(),500);
+const r=document.createElement('span');
+r.className='ripple';
+const rect=btn.getBoundingClientRect();
+const size=Math.max(btn.offsetWidth,btn.offsetHeight);
+r.style.width=r.style.height=size+'px';
+r.style.left=(e.clientX-rect.left-size/2)+'px';
+r.style.top=(e.clientY-rect.top-size/2)+'px';
+btn.appendChild(r);
+setTimeout(()=>r.remove(),500);
 }
 
-// Events
+/* ============ Counter events ============ */
 document.getElementById('btnTap').addEventListener('click',function(e){
-  addRipple(this,e);
-  const prev=count;count++;totalAll++;
-  zikirList[activeIdx].totalCnt=(zikirList[activeIdx].totalCnt||0)+1;
-  const el=document.getElementById('countNum');
-  el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
-  animateBead(prev);
-  if(count>=BEADS){rounds++;count=0;el.classList.add('flash');el.textContent='✓';setTimeout(()=>{el.classList.remove('flash','bump');updateUI();drawTasbeh();renderList();renderGlobalStats();},700);}
-  else{updateUI();renderList();renderGlobalStats();}
-  scheduleSave();
+addRipple(this,e);
+const prev=count;count++;totalAll++;
+zikirList[activeIdx].totalCnt=(zikirList[activeIdx].totalCnt||0)+1;
+const el=document.getElementById('countNum');
+el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');
+animateBead(prev);
+if(count>=BEADS){rounds++;count=0;el.classList.add('flash');el.textContent='✓';setTimeout(()=>{el.classList.remove('flash','bump');updateUI();drawTasbeh();renderList();renderGlobalStats();},700);}
+else{updateUI();renderList();renderGlobalStats();}
+scheduleSave();
 });
 document.getElementById('btnReset').addEventListener('click',()=>{count=0;totalAll=0;rounds=0;updateUI();drawTasbeh();scheduleSave();});
 document.getElementById('canvasWrap').addEventListener('click',()=>document.getElementById('btnTap').click());
 document.getElementById('resetAllBtn').addEventListener('click',()=>{
-  if(!confirm('Barcha statistikani tozalashni xohlaysizmi?'))return;
-  zikirList.forEach(z=>{z.totalCnt=0;});count=0;totalAll=0;rounds=0;
-  updateUI();drawTasbeh();renderList();renderGlobalStats();scheduleSave();
+if(!confirm(t('confirmReset')))return;
+zikirList.forEach(z=>{z.totalCnt=0;});count=0;totalAll=0;rounds=0;
+updateUI();drawTasbeh();renderList();renderGlobalStats();scheduleSave();
 });
-document.getElementById('sortBtn').addEventListener('click',()=>{sortMode=sortMode==='az'?'none':'az';document.getElementById('sortBtn').textContent=sortMode==='az'?'Tartib':'A-Z';if(sortMode==='az')document.getElementById('sortCntBtn').textContent="Ko'p";renderList();});
-document.getElementById('sortCntBtn').addEventListener('click',()=>{sortMode=sortMode==='cnt'?'none':'cnt';document.getElementById('sortCntBtn').textContent=sortMode==='cnt'?'Tartib':"Ko'p";if(sortMode==='cnt')document.getElementById('sortBtn').textContent='A-Z';renderList();});
+document.getElementById('sortBtn').addEventListener('click',()=>{sortMode=sortMode==='az'?'none':'az';applyStaticText();renderList();});
+document.getElementById('sortCntBtn').addEventListener('click',()=>{sortMode=sortMode==='cnt'?'none':'cnt';applyStaticText();renderList();});
 document.getElementById('searchBox').addEventListener('input',e=>{searchQ=e.target.value;renderList();});
 document.getElementById('addBtn').addEventListener('click',()=>{
-  const name=document.getElementById('newName').value.trim();
-  const meaning=document.getElementById('newMeaning').value.trim();
-  const desc=document.getElementById('newDesc').value.trim();
-  const err=document.getElementById('errMsg');err.textContent='';
-  if(!name){err.textContent='Zikir nomini kiriting.';return;}
-  if(zikirList.find(z=>z.name.toLowerCase()===name.toLowerCase())){err.textContent='Bu zikir allaqachon bor.';return;}
-  zikirList.push({name,meaning:meaning||'—',desc:desc||'',cnt:0,totalCnt:0});
-  document.getElementById('newName').value='';document.getElementById('newMeaning').value='';document.getElementById('newDesc').value='';
-  selectZikir(zikirList.length-1,false);
+const name=document.getElementById('newName').value.trim();
+const meaning=document.getElementById('newMeaning').value.trim();
+const desc=document.getElementById('newDesc').value.trim();
+const err=document.getElementById('errMsg');err.textContent='';
+if(!name){err.textContent=t('errEmpty');return;}
+if(zikirList.find(z=>z.name.toLowerCase()===name.toLowerCase())){err.textContent=t('errDup');return;}
+const mVal=meaning||'—';
+zikirList.push({name,meaning:{uz:mVal,ru:mVal,en:mVal,ar:mVal},desc:{uz:desc||'',ru:desc||'',en:desc||'',ar:desc||''},cnt:0,totalCnt:0});
+document.getElementById('newName').value='';document.getElementById('newMeaning').value='';document.getElementById('newDesc').value='';
+selectZikir(zikirList.length-1,false);
 });
 ['newName','newMeaning'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('addBtn').click();}));
 document.getElementById('newDesc').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.ctrlKey)document.getElementById('addBtn').click();});
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA'){e.preventDefault();document.getElementById('btnTap').click();}});
 
-// Init
+/* ============ 99 NAMES OVERLAY ============ */
+function render99List(){
+const el=document.getElementById('n99List');
+if(!el)return;
+let list=NAMES99;
+if(n99Query){
+const q=n99Query.toLowerCase();
+list=list.filter(n=>n.tr.toLowerCase().includes(q)||n.trRu.toLowerCase().includes(q)||(n.m[currentLang]||'').toLowerCase().includes(q));
+}
+if(!list.length){el.innerHTML=`<div class="no-results">${t('noResults')}</div>`;return;}
+el.innerHTML=list.map(n=>{
+const translit=currentLang==='ru'?n.trRu:n.tr;
+const meaning=n.m[currentLang]||n.m.uz;
+return `<div class="n99-item"><div class="n99-num">${n.num}</div><div class="n99-body"><div class="n99-ar">${n.ar}</div><div class="n99-tr">${translit}</div><div class="n99-meaning">${meaning}</div></div></div>`;
+}).join('');
+}
+document.getElementById('open99Btn').addEventListener('click',()=>{
+document.getElementById('n99Overlay').classList.add('show');
+render99List();
+});
+document.getElementById('n99Close').addEventListener('click',()=>{
+document.getElementById('n99Overlay').classList.remove('show');
+});
+document.getElementById('n99Overlay').addEventListener('click',e=>{
+if(e.target.id==='n99Overlay')document.getElementById('n99Overlay').classList.remove('show');
+});
+document.getElementById('n99Search').addEventListener('input',e=>{n99Query=e.target.value;render99List();});
+
+/* ============ Init ============ */
 const loaded=loadAll();
+document.documentElement.lang=currentLang;
+document.documentElement.dir=(currentLang==='ar')?'rtl':'ltr';
 applyBg(false);syncSwatches();
-const z=zikirList[activeIdx];
-document.getElementById('activeName').textContent=z.name;
-document.getElementById('activeMeaning').textContent=z.meaning;
-document.getElementById('activeDesc').textContent=z.desc||'';
+buildSplashLangs();buildLangSwitch();applyStaticText();
+const z0=zikirList[activeIdx];
+document.getElementById('activeName').textContent=z0.name;
+document.getElementById('activeMeaning').textContent=z0.meaning[currentLang]||z0.meaning.uz||'';
+document.getElementById('activeDesc').textContent=(z0.desc&&(z0.desc[currentLang]||z0.desc.uz))||'';
 renderList();renderGlobalStats();drawTasbeh();updateUI();
 if(loaded)showSaved();
 </script>
